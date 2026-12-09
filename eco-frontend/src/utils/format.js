@@ -63,7 +63,8 @@ export function buildPatchPayload(values, initial, fields) {
 export function getErrorMessage(err) {
   if (err.response?.data) {
     const { error, details } = err.response.data;
-    return details?.length ? `${error}: ${details.join('; ')}` : error || `Помилка ${err.response.status}`;
+    const list = (details || []).map((d) => (typeof d === 'string' ? d : `${d.field}: ${d.message}`));
+    return list.length ? `${error}: ${list.join('; ')}` : error || `Помилка ${err.response.status}`;
   }
   if (err.request) return 'Сервер API недоступний. Перевірте, чи запущено eco-api (npm run dev).';
   return err.message;

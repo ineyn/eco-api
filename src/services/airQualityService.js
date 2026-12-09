@@ -1,6 +1,6 @@
 // Робота з даними якості повітря (без req/res)
-const AirQuality = require('../models/AirQuality');
-const { exactIgnoreCase, dateRange } = require('../utils/query');
+import AirQuality from '../models/AirQuality.js';
+import { exactIgnoreCase, dateRange } from '../utils/query.js';
 
 async function getAll({ city, station_id, from, to }, { limit, skip }) {
   const filter = {};
@@ -44,4 +44,4 @@ function remove(id) {
   return AirQuality.findByIdAndDelete(id);
 }
 
-module.exports = { getAll, getById, create, replace, update, remove };
+export { getAll, getById, create, replace, update, remove };

@@ -1,0 +1,197 @@
+{
+  "name": "Демографічні дані м. Київ",
+  "settlement": "м. Київ",
+  "valid_from": "2022-01-01",
+  "population_source": "Держстат, збірник «Розподіл постійного населення України за статтю та віком на 1 січня 2022 року», табл. 7.26 (м. Київ)",
+  "deaths_source": "Держстат, Демографічний щорічник «Населення України» за 2021 рік, табл. 5.3 (кількість померлих за віком) і табл. 5.14 (за причинами смерті), м. Київ",
+  "life_table_source": "Держстат, Демографічний щорічник «Населення України» за 2021 рік, табл. 2.15 (середня очікувана тривалість життя за віком, Україна, обидві статі)",
+  "deaths_total_2021": 45223,
+  "deaths_external_V01_Y89": 1389,
+  "deaths_covid_U00_U85": 7704,
+  "deaths_natural_A00_R99": 36130,
+  "natural_share_note": "Розподіл смертей від природних причин (A00-R99) за віком Держстат по регіонах не публікує, тому частка природних причин (36130 / 45223) застосовується однаково до всіх вікових груп",
+  "life_expectancy_kyiv_at_birth_2021": 71.07,
+  "life_table": [
+    {
+      "age": 0,
+      "ex": 69.77
+    },
+    {
+      "age": 1,
+      "ex": 69.27
+    },
+    {
+      "age": 5,
+      "ex": 65.35
+    },
+    {
+      "age": 10,
+      "ex": 60.4
+    },
+    {
+      "age": 15,
+      "ex": 55.46
+    },
+    {
+      "age": 20,
+      "ex": 50.61
+    },
+    {
+      "age": 25,
+      "ex": 45.81
+    },
+    {
+      "age": 30,
+      "ex": 41.07
+    },
+    {
+      "age": 35,
+      "ex": 36.51
+    },
+    {
+      "age": 40,
+      "ex": 32.11
+    },
+    {
+      "age": 45,
+      "ex": 27.93
+    },
+    {
+      "age": 50,
+      "ex": 23.93
+    },
+    {
+      "age": 55,
+      "ex": 20.11
+    },
+    {
+      "age": 60,
+      "ex": 16.53
+    },
+    {
+      "age": 65,
+      "ex": 13.3
+    },
+    {
+      "age": 70,
+      "ex": 10.43
+    },
+    {
+      "age": 75,
+      "ex": 8.03
+    },
+    {
+      "age": 80,
+      "ex": 5.94
+    },
+    {
+      "age": 85,
+      "ex": 4.41
+    }
+  ],
+  "open_group_mid_age": 85,
+  "age_groups": [
+    {
+      "age_from": 0,
+      "age_to": 4,
+      "population": 145897,
+      "deaths_all_causes": 202
+    },
+    {
+      "age_from": 5,
+      "age_to": 9,
+      "population": 174519,
+      "deaths_all_causes": 15
+    },
+    {
+      "age_from": 10,
+      "age_to": 14,
+      "population": 160620,
+      "deaths_all_causes": 38
+    },
+    {
+      "age_from": 15,
+      "age_to": 19,
+      "population": 150484,
+      "deaths_all_causes": 55
+    },
+    {
+      "age_from": 20,
+      "age_to": 24,
+      "population": 130225,
+      "deaths_all_causes": 85
+    },
+    {
+      "age_from": 25,
+      "age_to": 29,
+      "population": 171707,
+      "deaths_all_causes": 207
+    },
+    {
+      "age_from": 30,
+      "age_to": 34,
+      "population": 220985,
+      "deaths_all_causes": 518
+    },
+    {
+      "age_from": 35,
+      "age_to": 39,
+      "population": 283759,
+      "deaths_all_causes": 1004
+    },
+    {
+      "age_from": 40,
+      "age_to": 44,
+      "population": 257665,
+      "deaths_all_causes": 1161
+    },
+    {
+      "age_from": 45,
+      "age_to": 49,
+      "population": 226841,
+      "deaths_all_causes": 1528
+    },
+    {
+      "age_from": 50,
+      "age_to": 54,
+      "population": 181377,
+      "deaths_all_causes": 1748
+    },
+    {
+      "age_from": 55,
+      "age_to": 59,
+      "population": 168649,
+      "deaths_all_causes": 2438
+    },
+    {
+      "age_from": 60,
+      "age_to": 64,
+      "population": 181774,
+      "deaths_all_causes": 3638
+    },
+    {
+      "age_from": 65,
+      "age_to": 69,
+      "population": 163231,
+      "deaths_all_causes": 4961
+    },
+    {
+      "age_from": 70,
+      "age_to": 74,
+      "population": 135269,
+      "deaths_all_causes": 6390
+    },
+    {
+      "age_from": 75,
+      "age_to": 79,
+      "population": 65138,
+      "deaths_all_causes": 4951
+    },
+    {
+      "age_from": 80,
+      "age_to": null,
+      "population": 92854,
+      "deaths_all_causes": 16284
+    }
+  ]
+}

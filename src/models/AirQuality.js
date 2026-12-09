@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const airQualitySchema = new mongoose.Schema(
   {
@@ -41,4 +41,4 @@ const airQualitySchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-module.exports = mongoose.model('AirQuality', airQualitySchema);
+export default mongoose.model('AirQuality', airQualitySchema);

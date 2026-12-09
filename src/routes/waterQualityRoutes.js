@@ -1,5 +1,5 @@
-const express = require('express');
-const ctrl = require('../controllers/waterQualityController');
+import express from 'express';
+import * as ctrl from '../controllers/waterQualityController.js';
 
 const router = express.Router();
 
@@ -10,4 +10,4 @@ router.put('/:id', ctrl.replace);
 router.patch('/:id', ctrl.update);
 router.delete('/:id', ctrl.remove);
 
-module.exports = router;
+export default router;

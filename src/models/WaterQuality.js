@@ -1,4 +1,4 @@
-const mongoose = require('mongoose');
+import mongoose from 'mongoose';
 
 const waterQualitySchema = new mongoose.Schema(
   {
@@ -38,4 +38,4 @@ const waterQualitySchema = new mongoose.Schema(
   { timestamps: true }
 );
 
-module.exports = mongoose.model('WaterQuality', waterQualitySchema);
+export default mongoose.model('WaterQuality', waterQualitySchema);

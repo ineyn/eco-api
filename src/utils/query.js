@@ -26,4 +26,4 @@ function dateRange(from, to) {
   return range;
 }
 
-module.exports = { escapeRegex, exactIgnoreCase, parsePagination, dateRange };
+export { escapeRegex, exactIgnoreCase, parsePagination, dateRange };

@@ -19,3 +19,31 @@ export const waterQualityApi = createResourceApi('/water-quality');
 
 // Перевірка доступності сервера (GET /api/v1)
 export const checkApi = () => client.get('/').then((res) => res.data);
+
+// ЛР3. Розрахунки за річним рядом станції можуть тривати кілька секунд
+const LONG = { timeout: 30000 };
+
+export const stationApi = {
+  list: () => client.get('/stations').then((res) => res.data.data),
+  // річні показники: GET /stations/:id/stats?period=year&year=
+  annual: (id, year) => client.get(`/stations/${id}/stats`, { params: { period: 'year', year }, ...LONG }).then((res) => res.data.data),
+  // добові агрегати: GET /stations/:id/stats?period=day&year=&pollutant=
+  daily: (id, year, pollutant) =>
+    client.get(`/stations/${id}/stats`, { params: { period: 'day', year, pollutant }, ...LONG }).then((res) => res.data.data),
+  // індекс якості повітря на момент часу
+  aqi: (id, at) => client.get(`/stations/${id}/aqi`, { params: { at } }).then((res) => res.data.data),
+  alerts: (id, params) => client.get(`/stations/${id}/alerts`, { params }).then((res) => res.data),
+  aggregate: (id, year) => client.post(`/stations/${id}/aggregate`, null, { params: { year }, ...LONG }).then((res) => res.data.data),
+};
+
+export const normsApi = {
+  get: (name) => client.get(`/norms/${name}`).then((res) => res.data.data),
+};
+
+// Варіант В2: тягар хвороб від PM2.5, NO2 і O3 (наказ МОЗ № 89)
+export const burdenApi = {
+  defaults: (station_id, year) =>
+    client.get('/burden/defaults', { params: { station_id, year }, ...LONG }).then((res) => res.data.data),
+  // відповідь: { data: { results }, passport }
+  calculate: (body) => client.post('/burden', body).then((res) => res.data),
+};

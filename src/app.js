@@ -1,10 +1,13 @@
-const express = require('express');
-const cors = require('cors');
-const helmet = require('helmet');
+import express from 'express';
+import cors from 'cors';
+import helmet from 'helmet';
 
-const airQualityRoutes = require('./routes/airQualityRoutes');
-const waterQualityRoutes = require('./routes/waterQualityRoutes');
-const errorHandler = require('./middleware/errorHandler');
+import airQualityRoutes from './routes/airQualityRoutes.js';
+import waterQualityRoutes from './routes/waterQualityRoutes.js';
+import stationRoutes from './routes/stationRoutes.js';
+import burdenRoutes from './routes/burdenRoutes.js';
+import normRoutes from './routes/normRoutes.js';
+import errorHandler from './middleware/errorHandler.js';
 
 const app = express();
 
@@ -25,12 +28,15 @@ app.get('/api/v1', (req, res) => {
   res.json({
     success: true,
     message: 'Eco Monitoring API працює',
-    endpoints: ['/api/v1/air-quality', '/api/v1/water-quality'],
+    endpoints: ['/api/v1/air-quality', '/api/v1/water-quality', '/api/v1/stations', '/api/v1/burden', '/api/v1/norms'],
   });
 });
 
 app.use('/api/v1/air-quality', airQualityRoutes);
 app.use('/api/v1/water-quality', waterQualityRoutes);
+app.use('/api/v1/stations', stationRoutes);
+app.use('/api/v1/burden', burdenRoutes);
+app.use('/api/v1/norms', normRoutes);
 
 // 404 для неіснуючих маршрутів
 app.use((req, res) => {
@@ -39,4 +45,4 @@ app.use((req, res) => {
 
 app.use(errorHandler);
 
-module.exports = app;
+export default app;

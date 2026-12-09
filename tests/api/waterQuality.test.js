@@ -1,9 +1,9 @@
-require('../src/config/env');
-const request = require('supertest');
-const mongoose = require('mongoose');
-const app = require('../src/app');
-
-const TEST_URI = process.env.MONGO_URI_TEST || 'mongodb://127.0.0.1:27017/ecological_monitoring_test';
+import '../../src/config/env.js';
+import request from 'supertest';
+import mongoose from 'mongoose';
+import { describe, test, expect, beforeAll, afterAll } from 'vitest';
+import app from '../../src/app.js';
+import { TEST_URI } from './db.js';
 
 beforeAll(async () => {
   await mongoose.connect(TEST_URI, { serverSelectionTimeoutMS: 10000 });

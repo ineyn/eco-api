@@ -122,3 +122,35 @@ Content-Type: application/json
   "water_body": "Дніпро",
   "ph": 15
 }
+
+### ===== ЛР3 =====
+
+### Станції
+GET {{baseUrl}}/stations
+
+### Річні показники станції
+GET {{baseUrl}}/stations/KYIV_001/stats?period=year&year=2025
+
+### Добові агрегати PM10
+GET {{baseUrl}}/stations/KYIV_001/stats?period=day&year=2025&pollutant=PM10
+
+### Годинні значення за добу
+GET {{baseUrl}}/stations/KYIV_001/stats?period=hour&from=2025-07-16T00:00:00Z&to=2025-07-17T00:00:00Z
+
+### Індекс якості повітря на момент часу
+GET {{baseUrl}}/stations/KYIV_001/aqi?at=2025-07-16T12:00:00Z
+
+### Перевищення ГДК
+GET {{baseUrl}}/stations/KYIV_001/alerts?year=2025&limit=10
+
+### Помилка валідації (422)
+GET {{baseUrl}}/stations/KYIV_001/stats?period=week&year=abc
+
+### Вхідні дані для форми В2
+GET {{baseUrl}}/burden/defaults?station_id=KYIV_001&year=2025
+
+### Розрахунок В2 (422: від'ємна концентрація)
+POST {{baseUrl}}/burden
+Content-Type: application/json
+
+{ "concentrations": { "pm25": -5, "no2": 30, "o3_somo35": 100 }, "groups": [] }

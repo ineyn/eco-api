@@ -1,5 +1,5 @@
-const service = require('../services/waterQualityService');
-const { parsePagination } = require('../utils/query');
+import * as service from '../services/waterQualityService.js';
+import { parsePagination } from '../utils/query.js';
 
 async function getAll(req, res) {
   const { limit, page, skip } = parsePagination(req.query);
@@ -53,4 +53,4 @@ async function remove(req, res) {
   res.status(200).json({ success: true, message: 'Пробу видалено', data: item });
 }
 
-module.exports = { getAll, getById, create, replace, update, remove };
+export { getAll, getById, create, replace, update, remove };

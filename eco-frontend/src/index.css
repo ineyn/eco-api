@@ -135,3 +135,48 @@ button, input, select { font: inherit; }
   .form-grid { grid-template-columns: 1fr 1fr; }
 }
 .pagination .limit { margin-left: 12px; padding: 4px 6px; border: 1px solid var(--border); border-radius: 6px; }
+
+/* ЛР3: сторінка станції і форма варіанта */
+.inline-field { display: flex; align-items: center; gap: 6px; font-size: 14px; color: var(--muted); }
+.inline-field select, .inline-field input { padding: 6px 8px; border: 1px solid var(--border); border-radius: 6px; width: 120px; }
+.card { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 14px 16px; margin-bottom: 16px; }
+.card-title { font-weight: 600; margin-bottom: 10px; display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+.card-title input { padding: 4px 6px; border: 1px solid var(--border); border-radius: 6px; font-weight: 400; }
+.card-subtitle { font-size: 13px; color: var(--muted); margin: 12px 0 6px; }
+.station-top { display: grid; grid-template-columns: 1.1fr 1fr; gap: 16px; }
+.aqi-main { border-radius: 8px; padding: 14px 16px; }
+.aqi-main.aqi-empty { background: #eee; color: var(--muted); }
+.aqi-label { font-size: 13px; opacity: .85; }
+.aqi-name { font-size: 28px; font-weight: 700; margin: 2px 0; }
+.aqi-meta { font-size: 13px; opacity: .9; }
+.aqi-subs { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.aqi-sub { border: 2px solid var(--border); border-radius: 6px; padding: 4px 8px; font-size: 13px; display: flex; align-items: center; gap: 6px; }
+.aqi-sub small { color: var(--muted); }
+.aqi-sub.missing { border-style: dashed; color: var(--muted); }
+.aqi-dot { width: 10px; height: 10px; border-radius: 50%; display: inline-block; }
+.aqi-warning { color: #8e5a00; font-size: 13px; margin: 8px 0 0; }
+.mini-stats { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+.mini-stats div { display: flex; flex-direction: column; background: #f4f8f5; border-radius: 6px; padding: 8px 10px; }
+.mini-stats span { font-size: 12px; color: var(--muted); }
+.mini-stats b { font-size: 22px; }
+.mini-stats small { font-size: 12px; color: var(--muted); }
+.dist-bar { display: flex; height: 18px; border-radius: 4px; overflow: hidden; border: 1px solid var(--border); }
+.dist-legend { display: flex; flex-wrap: wrap; gap: 4px 14px; font-size: 12px; color: var(--muted); margin-top: 6px; }
+.dist-legend i { display: inline-block; width: 10px; height: 10px; border-radius: 2px; margin-right: 4px; vertical-align: -1px; }
+.section-title { font-size: 17px; margin: 18px 0 10px; display: flex; align-items: center; gap: 10px; }
+.section-title select { padding: 4px 6px; border: 1px solid var(--border); border-radius: 6px; }
+.annual-table td, .annual-table th { font-size: 13px; padding: 6px 7px; }
+.limit-bad { color: var(--danger); }
+.limit-ok { color: var(--good); }
+.warn { color: var(--danger); }
+.note { font-size: 12px; color: var(--muted); margin: 6px 0 0; }
+.chart-box { background: var(--card); border: 1px solid var(--border); border-radius: 8px; padding: 10px; }
+.burden-form .groups { margin-top: 12px; font-size: 14px; }
+.burden-form .groups summary { cursor: pointer; color: var(--primary); }
+.data-table.compact td, .data-table.compact th { padding: 3px 8px; }
+.data-table.compact input { width: 100px; padding: 3px 6px; border: 1px solid var(--border); border-radius: 4px; text-align: right; }
+.passport dd div { margin-bottom: 2px; }
+.alert ul { margin: 6px 0 0; padding-left: 20px; }
+@media (max-width: 1000px) { .station-top { grid-template-columns: 1fr; } }
+.annual-table td.limits { white-space: normal; min-width: 170px; font-size: 12px; }
+.data-table .ci { font-size: 11px; color: var(--muted); }

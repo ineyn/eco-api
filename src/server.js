@@ -1,7 +1,7 @@
-require('./config/env');
+import './config/env.js';
 
-const app = require('./app');
-const connectDB = require('./config/db');
+import app from './app.js';
+import connectDB from './config/db.js';
 
 const PORT = process.env.PORT || 3000;
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/ecological_monitoring';

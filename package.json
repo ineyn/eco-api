@@ -1,7 +1,7 @@
 {
   "name": "eco-api",
   "version": "1.0.0",
-  "description": "ЛР1 СІСЕМ: REST API на Express + MongoDB для екологічних даних (Блонський І.О., Семенюта І.В.)",
+  "description": "ЛР1-ЛР3 СІСЕМ: REST API на Express + MongoDB для екологічних даних, обробка річного ряду і розрахунок тягаря хвороб (Блонський І.О., Семенюта І.В.)",
   "main": "src/server.js",
   "directories": {
     "test": "tests"
@@ -10,26 +10,31 @@
     "start": "node src/server.js",
     "dev": "nodemon src/server.js",
     "seed": "node src/seed.js",
-    "test": "node --experimental-vm-modules --disable-warning=ExperimentalWarning node_modules/jest/bin/jest.js --runInBand"
+    "seed:year": "node seed/generate-year.js",
+    "aggregate": "node seed/aggregate.js",
+    "test": "vitest run",
+    "test:unit": "vitest run tests/unit",
+    "test:api": "vitest run tests/api"
   },
   "author": "Блонський І.О., Семенюта І.В.",
   "license": "ISC",
   "dependencies": {
     "cors": "^2.8.6",
+    "decimal.js": "^10.6.0",
     "dotenv": "^18.0.7",
     "express": "^5.2.1",
     "helmet": "^8.3.0",
-    "mongoose": "^9.10.4"
+    "mongoose": "^9.10.4",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
-    "jest": "^30.5.2",
     "nodemon": "^3.1.14",
-    "supertest": "^7.3.1"
+    "supertest": "^7.3.1",
+    "vite": "^8.4.1",
+    "vitest": "^5.1.2"
   },
   "engines": {
     "node": ">=20"
   },
-  "jest": {
-    "testEnvironment": "node"
-  }
+  "type": "module"
 }

@@ -1,6 +1,6 @@
 // Робота з даними якості води (без req/res)
-const WaterQuality = require('../models/WaterQuality');
-const { exactIgnoreCase, dateRange } = require('../utils/query');
+import WaterQuality from '../models/WaterQuality.js';
+import { exactIgnoreCase, dateRange } from '../utils/query.js';
 
 async function getAll({ city, water_body, station_id, from, to }, { limit, skip }) {
   const filter = {};
@@ -45,4 +45,4 @@ function remove(id) {
   return WaterQuality.findByIdAndDelete(id);
 }
 
-module.exports = { getAll, getById, create, replace, update, remove };
+export { getAll, getById, create, replace, update, remove };

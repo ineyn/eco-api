@@ -1,9 +1,11 @@
 // Заповнення бази тестовими даними з data/sample-data.json
-require('./config/env');
-const mongoose = require('mongoose');
-const AirQuality = require('./models/AirQuality');
-const WaterQuality = require('./models/WaterQuality');
-const sampleData = require('../data/sample-data.json');
+import './config/env.js';
+import mongoose from 'mongoose';
+import AirQuality from './models/AirQuality.js';
+import WaterQuality from './models/WaterQuality.js';
+import { readFileSync } from 'node:fs';
+
+const sampleData = JSON.parse(readFileSync(new URL('../data/sample-data.json', import.meta.url), 'utf8'));
 
 const MONGO_URI = process.env.MONGO_URI || 'mongodb://127.0.0.1:27017/ecological_monitoring';
 
