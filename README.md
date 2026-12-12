@@ -52,7 +52,7 @@ npm run dev
 | `npm test` | усі тести (потрібен MongoDB) |
 | `npm run test:unit` | тести чистих функцій (без бази) |
 
-## Структура (нове в ЛР3)
+## Структура 
 
 ```
 src/
@@ -74,7 +74,7 @@ seed/generate-year.js, seed/aggregate.js
 tests/unit, tests/api
 ```
 
-## Нові endpoint'и
+## Endpoint'и
 
 Базова адреса `/api/v1`.
 
